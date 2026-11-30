@@ -1,0 +1,145 @@
+{
+ "site": {
+  "wa": "628XXXXXXXXXX",
+  "footer": "© Simply Herbs · 100% Natural Products · Bogor, Indonesia",
+  "logo": "img/logo.webp",
+  "bg": [
+   "img/bg1.webp",
+   "img/bg2.webp"
+  ],
+  "sec": 7
+ },
+ "hero": {
+  "kicker": "100% Natural Products · Bogor",
+  "title": "Madu murni, komunitas yang tumbuh bersama.",
+  "text": "Madu nektar pilihan, edukasi hidup sehat, dan kabar terbaru Simply Herbs dalam satu portal.",
+  "cta1": "Belanja Madu",
+  "cta2": "Belajar",
+  "feat_title": "Madu Nektar Kaliandra",
+  "feat_text": "Rasa pekat, aroma khas bunga kaliandra.",
+  "promo_title": "Paket Keluarga Hemat",
+  "promo_text": "Kombinasi dua varian untuk stok di rumah."
+ },
+ "products": [
+  {
+   "n": "Madu Nektar Kaliandra",
+   "c": "Kaliandra",
+   "tag": "Terlaris",
+   "d": "Rasa pekat, aroma khas bunga kaliandra.",
+   "img": "",
+   "s": [
+    {
+     "l": "250 ml",
+     "p": 65000
+    },
+    {
+     "l": "500 ml",
+     "p": 120000
+    }
+   ]
+  },
+  {
+   "n": "Madu Nektar MultiFlora",
+   "c": "MultiFlora",
+   "tag": "Baru",
+   "d": "Perpaduan nektar aneka bunga, rasa lembut.",
+   "img": "",
+   "s": [
+    {
+     "l": "250 ml",
+     "p": 55000
+    },
+    {
+     "l": "500 ml",
+     "p": 100000
+    }
+   ]
+  },
+  {
+   "n": "Paket Keluarga Hemat",
+   "c": "Paket",
+   "tag": "Hemat",
+   "d": "Satu Kaliandra dan satu MultiFlora.",
+   "img": "",
+   "s": [
+    {
+     "l": "2 × 250 ml",
+     "p": 110000
+    },
+    {
+     "l": "2 × 500 ml",
+     "p": 210000
+    }
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "t": "Kenapa madu asli lebih mahal?",
+   "b": "Madu asli butuh waktu panen, perawatan lebah, dan penyaringan yang hati-hati.",
+   "l": [
+    "Proses panen alami",
+    "Kadar air terjaga",
+    "Tanpa campuran gula"
+   ]
+  },
+  {
+   "t": "Cara mengecek keaslian madu",
+   "b": "Tidak ada satu tes tunggal yang pasti. Gabungkan beberapa pengamatan.",
+   "l": [
+    "Amati kekentalan dan aroma",
+    "Kristalisasi bisa wajar",
+    "Beli dari penjual yang transparan"
+   ]
+  },
+  {
+   "t": "Tips menyimpan madu",
+   "b": "Simpan dengan benar agar kualitas tetap baik.",
+   "l": [
+    "Wadah kaca tertutup rapat",
+    "Hindari sinar matahari langsung",
+    "Gunakan sendok kering"
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "q": "Rasanya pekat dan wangi, keluarga suka.",
+   "by": "Pelanggan, Bogor"
+  },
+  {
+   "q": "Pengiriman cepat dan kemasan aman.",
+   "by": "Pelanggan, Depok"
+  },
+  {
+   "q": "Cocok dijadikan hampers.",
+   "by": "Agen, Jakarta"
+  }
+ ],
+ "news": [
+  {
+   "tag": "Info",
+   "t": "Varian baru segera hadir",
+   "d": "Pantau terus kabar terbaru dari kami."
+  },
+  {
+   "tag": "Event",
+   "t": "Kopdar komunitas",
+   "d": "Pengumuman jadwal akan dibagikan di sini."
+  },
+  {
+   "tag": "Edukasi",
+   "t": "Seri video edukasi madu",
+   "d": "Belajar mengenal madu lewat video singkat."
+  }
+ ],
+ "agent": {
+  "title": "Jadi Agen Simply Herbs",
+  "benefits": [
+   "Harga khusus agen",
+   "Marketing kit siap pakai",
+   "Pendampingan dari tim"
+  ],
+  "btn": "Daftar via WhatsApp"
+ }
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Simply Herbs</title>
+<link rel="icon" href="../img/favicon.png">
+<style>
+:root{--leaf:#6f7f00;--leaf2:#eef2cf;--ink:#222a14;--mute:#66705a;--line:#e1e4cf;--bg:#f6f7ec;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea{font:inherit}
+input,textarea{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--leaf);border-color:var(--leaf)}
+.btn{border:0;border-radius:999px;padding:10px 20px;background:var(--leaf);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn2{border:1.5px solid var(--leaf);color:var(--leaf);background:#fff;border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer;display:inline-block;font-size:14px;text-decoration:none}
+#login{max-width:430px;margin:7vh auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+#login img{width:70px;border-radius:16px}
+#login h1{margin:10px 0 4px;font-size:22px}
+#login p{color:var(--mute);margin:0 0 14px;font-size:14px}
+#login label{display:block;margin:10px 0 4px;font-weight:600;font-size:14px}
+#lm{color:var(--red);margin-top:10px;font-size:14px;min-height:20px}
+#app{display:none;grid-template-columns:210px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh}
+aside .lg{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--leaf);margin:0 6px 16px}
+aside .lg img{width:38px;border-radius:10px}
+aside button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--ink);font-weight:500}
+aside button.on{background:var(--leaf2);color:var(--leaf);font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--line)}
+#st{flex:1;color:var(--mute);font-size:14px;min-width:160px}
+#st.warn{color:#9a5b00;font-weight:600}
+#st.err{color:var(--red);font-weight:600}
+#st.ok{color:var(--leaf);font-weight:600}
+#main{padding:18px 24px 80px;max-width:820px}
+#main h2{margin:6px 0 14px}
+.f{margin-bottom:14px}
+.f>label{display:block;font-weight:600;font-size:13px;color:var(--mute);margin-bottom:4px}
+.row{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.rc{flex:1;min-width:0}
+.rt{display:flex;flex-direction:column;gap:4px}
+.ic{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;cursor:pointer}
+.row .row{background:#fafbf2}
+.arr{margin-bottom:4px}
+.imgrow{display:flex;gap:8px;align-items:center}
+.imgrow img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#eee}
+@media(max-width:760px){
+#app{grid-template-columns:1fr}
+aside{position:static;height:auto;display:flex;overflow-x:auto;padding:10px;gap:4px}
+aside .lg{display:none}aside button{width:auto;white-space:nowrap}
+.top,#main{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<div id="login">
+  <img src="../img/logo.webp" alt="Simply Herbs">
+  <h1>Admin Simply Herbs</h1>
+  <p>Masuk untuk mengelola konten website.</p>
+  <label for="u">Username</label><input id="u" autocomplete="username">
+  <label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
+  <div style="margin-top:14px"><button class="btn" onclick="login()">Masuk</button></div>
+  <div id="lm"></div>
+</div>
+
+<div id="app">
+  <aside><div class="lg"><img src="../img/logo.webp" alt="">Admin</div><div id="nav"></div></aside>
+  <div>
+    <div class="top">
+      <button class="btn" onclick="save()">Simpan ke Website</button>
+      <span id="st"></span>
+      <button class="btn2" onclick="dl()">Unduh JSON</button>
+      <a class="btn2" href="../" target="_blank">Lihat Situs</a>
+      <button class="btn2" onclick="logout()">Keluar</button>
+    </div>
+    <div id="main"></div>
+  </div>
+</div>
+
+<script>
+var S={repo:"",br:"main",tk:""},C,dirty=false,PREV={};
+var SCH={
+ hero:{label:"Beranda",f:[["kicker","Label kecil"],["title","Judul besar"],["text","Deskripsi","area"],["cta1","Tombol 1"],["cta2","Tombol 2"],["feat_title","Kartu unggulan: judul"],["feat_text","Kartu unggulan: teks","area"],["promo_title","Kartu promo: judul"],["promo_text","Kartu promo: teks","area"]]},
+ products:{label:"Produk",one:"produk",list:[["n","Nama produk"],["c","Kategori (untuk filter)"],["tag","Label (mis. Terlaris)"],["d","Deskripsi","area"],["img","Foto produk","img"],["s","Ukuran & harga","list",[["l","Ukuran"],["p","Harga (angka)","num"]]]]},
+ articles:{label:"Edukasi",one:"artikel",list:[["t","Judul"],["b","Isi singkat","area"],["l","Poin-poin","strs"]]},
+ quotes:{label:"Testimoni",one:"testimoni",list:[["q","Kutipan","area"],["by","Nama / kota"]]},
+ news:{label:"Kabar",one:"kabar",list:[["tag","Label"],["t","Judul"],["d","Isi","area"]]},
+ agent:{label:"Agen",f:[["title","Judul"],["benefits","Keuntungan agen","strs"],["btn","Teks tombol"]]},
+ site:{label:"Pengaturan",f:[["wa","Nomor WhatsApp (format 62…, tanpa + atau spasi)"],["footer","Teks footer"],["logo","Logo","img"],["bg","Foto latar (slide)","imgs"],["sec","Detik per slide","num"]]}
+};
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function status(t,c){var s=$("st");s.textContent=t;s.className=c||""}
+function mark(){dirty=true;status("Ada perubahan yang belum disimpan","warn")}
+function gh(path,method,body){
+ var u="https://api.github.com/repos/"+S.repo+"/contents/"+path+(method?"":"?ref="+encodeURIComponent(S.br)+"&t="+Date.now());
+ var o={method:method||"GET",headers:{Authorization:"Bearer "+S.tk,Accept:"application/vnd.github+json"}};
+ if(body){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}
+ return fetch(u,o).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||("HTTP "+r.status));return j})})}
+function b64s(s){var b=new TextEncoder().encode(s),r="";for(var i=0;i<b.length;i++)r+=String.fromCharCode(b[i]);return btoa(r)}
+function unb(c){var r=atob(c.replace(/\s/g,"")),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return new TextDecoder().decode(u)}
+
+var AU="admin",AP="abc123"; // login & password (ubah di sini bila perlu)
+try{var gs=JSON.parse(localStorage.getItem("shgh")||"null");if(gs)S=gs}catch(e){}
+function login(){
+ var u=$("u").value.trim(),p=$("p").value;
+ if(u!==AU||p!==AP){$("lm").style.color="#b3261e";$("lm").textContent="Username atau password salah.";return}
+ try{sessionStorage.setItem("shok","1")}catch(e){}
+ enter()}
+function enter(){
+ $("lm").style.color="#66705a";$("lm").textContent="Memuat…";
+ fetch("../content.json?t="+Date.now()).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(j){
+  C=j;$("login").style.display="none";$("app").style.display="grid";start()
+ }).catch(function(e){$("lm").style.color="#b3261e";$("lm").textContent="Gagal memuat content.json: "+e.message})}
+function logout(){if(dirty&&!confirm("Ada perubahan belum disimpan. Keluar?"))return;dirty=false;try{sessionStorage.removeItem("shok")}catch(e){}location.reload()}
+["u","p"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")login()})});
+try{if(sessionStorage.getItem("shok")==="1")enter()}catch(e){}
+function need(){if(S.repo&&S.tk)return true;status("Hubungkan GitHub dulu (menu Koneksi GitHub).","err");show("conn");return false}
+function conn(){
+ var m=$("main");m.innerHTML="";m.appendChild(el("h2","","Koneksi GitHub"));
+ m.appendChild(el("p","","Dibutuhkan sekali saja agar perubahan bisa disimpan ke website. Gunakan token GitHub khusus untuk repositori situs ini (izin Contents: baca & tulis). Tersimpan hanya di browser ini."));
+ var o={repo:S.repo||"",br:S.br||"main",tk:S.tk||""};
+ [["repo","Repositori (pemilik/nama)"],["br","Branch"],["tk","Token GitHub"]].forEach(function(d){
+  var w=el("div","f");w.appendChild(el("label","",d[1]));var i=el("input");if(d[0]=="tk")i.type="password";i.value=o[d[0]];i.oninput=function(){o[d[0]]=i.value.trim()};w.appendChild(i);m.appendChild(w)});
+ var b=el("button","btn","Simpan & tes koneksi");b.onclick=function(){
+  S={repo:o.repo,br:o.br||"main",tk:o.tk};status("Memeriksa…");
+  gh("content.json").then(function(){try{localStorage.setItem("shgh",JSON.stringify(S))}catch(e){}status("Terhubung ke "+S.repo,"ok")}).catch(function(e){status("Gagal terhubung: "+e.message,"err")})};
+ m.appendChild(b)}
+function start(){
+ var n=$("nav");n.innerHTML="";
+ Object.keys(SCH).forEach(function(k){var b=el("button","",SCH[k].label);b.dataset.k=k;b.onclick=function(){show(k)};n.appendChild(b)});
+ var cb=el("button","","Koneksi GitHub");cb.dataset.k="conn";cb.onclick=function(){show("conn")};n.appendChild(cb);
+ show("hero");status(S.repo&&S.tk?"Masuk sebagai admin · terhubung ke "+S.repo:"Masuk sebagai admin · GitHub belum terhubung",S.repo&&S.tk?"ok":"warn")}
+function show(k){
+ [].forEach.call($("nav").children,function(b){b.className=b.dataset.k===k?"on":""});
+ if(k=="conn"){conn();return}
+ var m=$("main"),s=SCH[k];m.innerHTML="";m.appendChild(el("h2","",s.label));
+ C[k]=C[k]||(s.list?[]:{});
+ if(s.f)s.f.forEach(function(d){m.appendChild(fld(C[k],d))});
+ else arr(m,C[k],function(c,a,i){s.list.forEach(function(d){c.appendChild(fld(a[i],d))})},function(){return blank(s.list)},"Tambah "+s.one)}
+function blank(defs){var o={};defs.forEach(function(d){var t=d[2];o[d[0]]=(t=="list"||t=="strs"||t=="imgs")?[]:(t=="num"?0:"")});return o}
+
+function fld(o,d){
+ var k=d[0],t=d[2]||"text",w=el("div","f");w.appendChild(el("label","",d[1]));
+ if(t=="img")imgf(w,o,k);
+ else if(t=="strs")arr(w,o[k]=o[k]||[],function(c,a,i){var x=el("input");x.value=a[i];x.oninput=function(){a[i]=x.value;mark()};c.appendChild(x)},function(){return ""},"Tambah");
+ else if(t=="imgs")arr(w,o[k]=o[k]||[],function(c,a,i){imgf(c,a,i)},function(){return ""},"Tambah foto");
+ else if(t=="list")arr(w,o[k]=o[k]||[],function(c,a,i){d[3].forEach(function(x){c.appendChild(fld(a[i],x))})},function(){return blank(d[3])},"Tambah");
+ else{var i=t=="area"?el("textarea"):el("input");if(t=="num")i.type="number";i.value=o[k]==null?"":o[k];i.oninput=function(){o[k]=t=="num"?+i.value:i.value;mark()};w.appendChild(i)}
+ return w}
+
+function arr(w,a,item,mk,lab){
+ var box=el("div","arr");w.appendChild(box);
+ function draw(){
+  box.innerHTML="";
+  a.forEach(function(x,i){
+   var r=el("div","row"),c=el("div","rc"),t=el("div","rt");item(c,a,i);
+   [["↑",-1],["↓",1],["✕",0]].forEach(function(z){
+    var b=el("button","ic",z[0]);b.type="button";b.title=z[0]=="✕"?"Hapus":"Pindah";
+    b.onclick=function(){
+     if(!z[1]){if(!confirm("Hapus item ini?"))return;a.splice(i,1)}
+     else{var j=i+z[1];if(j<0||j>=a.length)return;var tmp=a[i];a[i]=a[j];a[j]=tmp}
+     mark();draw()};
+    t.appendChild(b)});
+   r.appendChild(c);r.appendChild(t);box.appendChild(r)});
+  var ad=el("button","btn2","+ "+lab);ad.type="button";ad.onclick=function(){a.push(mk());mark();draw()};box.appendChild(ad)}
+ draw()}
+
+function imgf(w,o,k){
+ var box=el("div","imgrow"),im=el("img"),i=el("input"),b=el("label","btn2","Unggah"),fi=el("input");
+ fi.type="file";fi.accept="image/*";fi.hidden=true;fi.style.display="none";b.appendChild(fi);
+ function pv(){var v=o[k];im.style.display=v?"block":"none";im.src=v?(PREV[v]||(/^(https?:|data:)/.test(v)?v:"../"+v)):""}
+ i.value=o[k]||"";i.placeholder="img/nama.jpg atau https://…";i.oninput=function(){o[k]=i.value;pv();mark()};
+ fi.onchange=function(){if(fi.files[0])up(fi.files[0],function(p,u){PREV[p]=u;o[k]=p;i.value=p;pv();mark()})};
+ pv();box.appendChild(im);box.appendChild(i);box.appendChild(b);w.appendChild(box)}
+
+function up(f,cb){
+ if(!need())return;
+ status("Mengunggah foto…");
+ var im=new Image(),u=URL.createObjectURL(f);
+ im.onload=function(){
+  var s=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas"),png=f.type=="image/png";
+  c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  var d=c.toDataURL(png?"image/png":"image/jpeg",.82),p="img/"+Date.now()+(png?".png":".jpg");
+  gh(p,"PUT",{message:"Unggah foto dari admin",content:d.split(",")[1],branch:S.br})
+   .then(function(){status("Foto terunggah. Klik Simpan ke Website untuk menerapkan.","warn");cb(p,d)})
+   .catch(function(e){status("Gagal unggah: "+e.message,"err")})};
+ im.onerror=function(){status("File bukan gambar yang valid","err")};
+ im.src=u}
+
+function save(){
+ if(!need())return;
+ status("Menyimpan…");
+ gh("content.json").then(function(j){
+  return gh("content.json","PUT",{message:"Update konten dari dashboard admin",content:b64s(JSON.stringify(C,null,1)),sha:j.sha,branch:S.br})
+ }).then(function(){dirty=false;status("Tersimpan. Situs terbarui dalam ± 1 menit.","ok")})
+ .catch(function(e){status("Gagal menyimpan: "+e.message,"err")})}
+function dl(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,1)],{type:"application/json"}));a.download="content.json";a.click()}
+window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue=""}});
+</script>
+</body>
+</html>
