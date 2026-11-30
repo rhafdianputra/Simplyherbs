@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simply Herbs — Portal Komunitas Herbal</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ec;--card:#fff;--ink:#23301f;--mute:#5d6b57;--leaf:#6f7f00;--onleaf:#fff;--leaf2:#e9efc6;--amber:#fbfd2e;--amber2:#fdfec2;--line:#e6dfcc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1e271b;--ink:#f1eddd;--mute:#a9b5a2;--leaf:#c3d443;--onleaf:#1a2000;--leaf2:#2a3112;--amber:#fbfd2e;--amber2:#3a3d10;--line:#2f3b2b;color-scheme:dark}}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:19px;text-decoration:none;color:var(--leaf)}
+.logo img{width:46px;height:46px;border-radius:12px;display:block}
+.t-main .hl{position:absolute;top:18px;right:18px;width:112px;height:112px;border-radius:24px;z-index:1}
+.fl{width:72px;height:72px;border-radius:18px;margin-bottom:10px}
+nav{display:flex;gap:18px;font-size:14px;font-weight:500}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--leaf)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 20px;font:700 14px "DM Sans",sans-serif;cursor:pointer;text-decoration:none;background:var(--leaf);color:var(--onleaf)}
+.btn.alt{background:var(--amber);color:#2b3000}
+.btn.ghost{background:transparent;color:var(--leaf);border:1.5px solid var(--leaf)}
+@media(max-width:720px){nav{display:none}}
+.hero{padding:140px 0 20px}
+.bento{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(120px,auto)}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.t-main{grid-column:span 2;grid-row:span 3;background:linear-gradient(150deg,#6f7f00,#46520a);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.t-main h1{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
+.t-main p{margin:0 0 18px;opacity:.9;max-width:36ch}
+.t-main::after{content:"⬡";position:absolute;right:-30px;top:-40px;font-size:230px;color:rgba(255,255,255,.07)}
+.t-amber{background:var(--amber2)}
+.t-leaf{background:var(--leaf2)}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-bottom:6px}
+.big{font-family:Fraunces,Georgia,serif;font-size:34px;font-weight:800;color:var(--leaf)}
+.t-wide{grid-column:span 2}
+@media(max-width:820px){.bento{grid-template-columns:repeat(2,1fr)}.t-main{grid-column:span 2;grid-row:auto;min-height:320px}}
+section{margin-top:28px;padding:30px 24px 26px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(8px);border-radius:28px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.sh h2{font-size:clamp(26px,4vw,36px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:7px 15px;border-radius:999px;font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.chip.on{background:var(--leaf);color:var(--onleaf);border-color:var(--leaf)}
+.shelf{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.jar{height:150px;border-radius:16px;display:grid;place-items:center;font-size:64px;background:radial-gradient(circle at 50% 40%,#ffd98a,#d9902b 70%);position:relative}
+.tag{position:absolute;top:10px;left:10px;background:var(--leaf);color:var(--onleaf);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
+.prod h3{font-size:19px}
+.prod p{margin:0;color:var(--mute);font-size:14px}
+select{width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "DM Sans",sans-serif}
+.price{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:22px;color:var(--leaf)}
+.edu{display:grid;gap:16px;grid-template-columns:1fr 1.4fr}
+@media(max-width:760px){.edu{grid-template-columns:1fr}}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:14px 16px;border-radius:16px;font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.tab.on{border-color:var(--leaf);background:var(--amber2)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel h3{font-size:24px;margin-bottom:10px}
+.panel ul{padding-left:20px;color:var(--mute)}
+.quotes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.q{flex:0 0 min(320px,84%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.q b{display:block;margin-top:12px;color:var(--leaf)}
+.agent{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;background:var(--leaf2);border-radius:26px;padding:30px;align-items:center}
+@media(max-width:760px){.agent{grid-template-columns:1fr}}
+.agent ul{margin:12px 0 18px;padding-left:20px}
+.news{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.news .tile{padding:20px}
+.news small{color:var(--leaf);font-weight:700}
+footer{margin-top:28px;background:color-mix(in srgb,var(--bg) 84%,transparent);border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);font-size:14px;text-align:center}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#cfeaff}
+#bg svg{position:absolute;inset:0;width:100%;height:100%;display:none}
+#bg svg.on{display:block}
+#bg::after{content:"";position:absolute;inset:0;pointer-events:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #bg::after{background:rgba(8,12,6,.62)}}
+.c{animation:drift 120s linear infinite;animation-delay:var(--d,0s)}
+.c2{animation-duration:170s}.c3{animation-duration:95s}
+@keyframes drift{from{transform:translateX(-400px)}to{transform:translateX(2000px)}}
+.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.wg{transform-box:fill-box;transform-origin:50% 100%;animation:flap .11s linear infinite alternate}
+@keyframes flap{to{transform:scaleY(.35)}}
+.pu{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.65;transform:scale(1.1)}}
+.pl{animation:rise 9s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}20%{opacity:.9}100%{transform:translate(70px,-260px);opacity:0}}
+.scn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.scn button{border:0;background:transparent;color:var(--ink);padding:7px 12px;border-radius:999px;font:500 13px "DM Sans",sans-serif;cursor:pointer}
+.scn button.on{background:var(--leaf);color:var(--onleaf)}
+@media(max-width:560px){.scn button{padding:7px 9px;font-size:12px}.fab{padding:11px 14px}}
+
+.sl{position:absolute;inset:-3%;background-size:cover;background-position:50% var(--py,60%);opacity:0;filter:blur(26px);transform:translateX(7%);transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s cubic-bezier(.65,0,.35,1)}
+.sl.on{opacity:1;filter:blur(0);transform:none;animation:kb 9s ease-out forwards}
+.sl.prev{transform:translateX(-7%);scale:1.08}
+@keyframes kb{from{scale:1}to{scale:1.08}}
+#bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.3));pointer-events:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #bg::after{background:rgba(8,12,6,.4);z-index:2}}
+.jar{overflow:hidden}.jar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tag{z-index:1}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><img src="img/logo.webp" data-logo alt="Logo Simply Herbs" width="46" height="46"><span>Simply Herbs</span></a>
+  <nav><a href="#produk">Produk</a><a href="#edukasi">Edukasi</a><a href="#testimoni">Testimoni</a><a href="#kabar">Kabar</a><a href="#agen">Jadi Agen</a></nav>
+  <a class="btn alt" href="#produk">Lihat Katalog</a>
+</div></header>
+
+<main id="top" class="wrap">
+<div class="hero"><div class="bento">
+  <div class="tile t-main">
+    <img class="hl" src="img/logo.webp" data-logo alt="" width="112" height="112">
+    <div class="kicker" data-k="hero.kicker" style="color:#fff;opacity:.85">100% Natural Products · Bogor</div>
+    <h1 data-k="hero.title">Madu murni, komunitas yang tumbuh bersama.</h1>
+    <p data-k="hero.text">Madu nektar pilihan, edukasi hidup sehat, dan kabar terbaru Simply Herbs dalam satu portal.</p>
+    <div><a class="btn alt" data-k="hero.cta1" href="#produk">Belanja Madu</a> <a class="btn ghost" style="color:#fff;border-color:#fff" data-k="hero.cta2" href="#edukasi">Belajar</a></div>
+  </div>
+  <div class="tile t-amber"><div class="kicker">Terlaris</div><h3 data-k="hero.feat_title">Madu Nektar Kaliandra</h3><p data-k="hero.feat_text" style="margin:8px 0 0;font-size:14px">Rasa pekat, aroma khas bunga kaliandra.</p></div>
+  <div class="tile"><div class="kicker">Komunitas</div><div class="big">Agen</div><p style="margin:4px 0 0;font-size:14px">Jaringan agen di berbagai kota.</p></div>
+  <div class="tile t-leaf t-wide"><div class="kicker">Promo bulan ini</div><h3 data-k="hero.promo_title">Paket Keluarga Hemat</h3><p data-k="hero.promo_text" style="margin:8px 0 12px;font-size:14px">Kombinasi dua varian untuk stok di rumah.</p><a class="btn" href="#produk">Lihat paket</a></div>
+</div></div>
+
+<section id="produk">
+  <div class="sh"><h2>Rak Produk</h2>
+    <div class="chips" id="chips"></div></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section id="edukasi">
+  <div class="sh"><h2>Pusat Edukasi</h2></div>
+  <div class="edu"><div class="tabs" id="tabs"></div><div class="panel" id="panel"></div></div>
+</section>
+
+<section id="testimoni">
+  <div class="sh"><h2>Kata Pelanggan</h2></div>
+  <div class="quotes" id="quotes"></div>
+</section>
+
+<section id="kabar">
+  <div class="sh"><h2>Kabar Simply Herbs</h2></div>
+  <div class="news" id="news"></div>
+</section>
+
+<section id="agen">
+  <div class="agent"><div>
+    <div class="kicker">Gabung komunitas</div>
+    <h2 data-k="agent.title" style="font-size:clamp(26px,4vw,36px)">Jadi Agen Simply Herbs</h2>
+    <ul id="agb"></ul>
+    <button class="btn" data-k="agent.btn" onclick="wa('Halo, saya tertarik menjadi agen Simply Herbs.')">Daftar via WhatsApp</button>
+  </div><div style="text-align:center"><img src="img/logo.webp" data-logo alt="" width="170" height="170" style="border-radius:32px;max-width:100%"></div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><img class="fl" src="img/logo.webp" data-logo alt="Simply Herbs"><br><span data-k="site.footer">© Simply Herbs · 100% Natural Products · Bogor, Indonesia</span></div></footer>
+<button class="btn alt fab" onclick="wa('Halo Simply Herbs, saya ingin bertanya tentang produk.')">💬 WhatsApp</button>
+
+<script>
+// Konten diambil dari content.json (diedit lewat /admin). DEF = cadangan bila file tidak terbaca.
+var DEF={"site":{"wa":"628XXXXXXXXXX","footer":"© Simply Herbs · 100% Natural Products · Bogor, Indonesia","logo":"img/logo.webp","bg":["img/bg1.webp","img/bg2.webp"],"sec":7},"hero":{"kicker":"100% Natural Products · Bogor","title":"Madu murni, komunitas yang tumbuh bersama.","text":"Madu nektar pilihan, edukasi hidup sehat, dan kabar terbaru Simply Herbs dalam satu portal.","cta1":"Belanja Madu","cta2":"Belajar","feat_title":"Madu Nektar Kaliandra","feat_text":"Rasa pekat, aroma khas bunga kaliandra.","promo_title":"Paket Keluarga Hemat","promo_text":"Kombinasi dua varian untuk stok di rumah."},"products":[{"n":"Madu Nektar Kaliandra","c":"Kaliandra","tag":"Terlaris","d":"Rasa pekat, aroma khas bunga kaliandra.","img":"","s":[{"l":"250 ml","p":65000},{"l":"500 ml","p":120000}]},{"n":"Madu Nektar MultiFlora","c":"MultiFlora","tag":"Baru","d":"Perpaduan nektar aneka bunga, rasa lembut.","img":"","s":[{"l":"250 ml","p":55000},{"l":"500 ml","p":100000}]},{"n":"Paket Keluarga Hemat","c":"Paket","tag":"Hemat","d":"Satu Kaliandra dan satu MultiFlora.","img":"","s":[{"l":"2 × 250 ml","p":110000},{"l":"2 × 500 ml","p":210000}]}],"articles":[{"t":"Kenapa madu asli lebih mahal?","b":"Madu asli butuh waktu panen, perawatan lebah, dan penyaringan yang hati-hati.","l":["Proses panen alami","Kadar air terjaga","Tanpa campuran gula"]},{"t":"Cara mengecek keaslian madu","b":"Tidak ada satu tes tunggal yang pasti. Gabungkan beberapa pengamatan.","l":["Amati kekentalan dan aroma","Kristalisasi bisa wajar","Beli dari penjual yang transparan"]},{"t":"Tips menyimpan madu","b":"Simpan dengan benar agar kualitas tetap baik.","l":["Wadah kaca tertutup rapat","Hindari sinar matahari langsung","Gunakan sendok kering"]}],"quotes":[{"q":"Rasanya pekat dan wangi, keluarga suka.","by":"Pelanggan, Bogor"},{"q":"Pengiriman cepat dan kemasan aman.","by":"Pelanggan, Depok"},{"q":"Cocok dijadikan hampers.","by":"Agen, Jakarta"}],"news":[{"tag":"Info","t":"Varian baru segera hadir","d":"Pantau terus kabar terbaru dari kami."},{"tag":"Event","t":"Kopdar komunitas","d":"Pengumuman jadwal akan dibagikan di sini."},{"tag":"Edukasi","t":"Seri video edukasi madu","d":"Belajar mengenal madu lewat video singkat."}],"agent":{"title":"Jadi Agen Simply Herbs","benefits":["Harga khusus agen","Marketing kit siap pakai","Pendampingan dari tim"],"btn":"Daftar via WhatsApp"}};
+var C=DEF,PRODUCTS=[],ARTICLES=[],WA_NUMBER="",cur="Semua",cats=[],sl=[],sc=0;
+function g(o,p){return p.split(".").reduce(function(a,k){return a==null?a:a[k]},o)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(t){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t),"_blank")}
+function rp(x){return "Rp"+Number(x||0).toLocaleString("id-ID")}
+function chips(){document.getElementById("chips").innerHTML=cats.map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
+function shelf(){var list=PRODUCTS.filter(function(p){return cur==="Semua"||p.c===cur});
+document.getElementById("shelf").innerHTML=list.map(function(p){var i=PRODUCTS.indexOf(p),s=p.s||[];
+return '<div class="prod"><div class="jar">'+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.n)+'">':'🍯')+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><select data-i="'+i+'">'+s.map(function(z,j){return '<option value="'+j+'">'+esc(z.l)+'</option>'}).join("")+'</select><div class="price" id="pr'+i+'">'+(s[0]?rp(s[0].p):"")+'</div><button class="btn" data-o="'+i+'">Pesan via WhatsApp</button></div>'}).join("")}
+document.addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){cur=c.dataset.c;chips();shelf()}
+var o=e.target.closest("[data-o]");if(o){var i=+o.dataset.o,sel=document.querySelector('select[data-i="'+i+'"]'),s=(PRODUCTS[i].s||[])[sel?sel.value:0];wa("Halo, saya mau pesan "+PRODUCTS[i].n+(s?" ukuran "+s.l+" ("+rp(s.p)+")":"")+".")}
+var t=e.target.closest(".tab");if(t)tab(+t.dataset.k)});
+document.addEventListener("change",function(e){var s=e.target.closest("select[data-i]");if(s){var i=+s.dataset.i;document.getElementById("pr"+i).textContent=rp(PRODUCTS[i].s[s.value].p)}});
+function tab(k){var A=ARTICLES;if(!A.length){document.getElementById("tabs").innerHTML="";document.getElementById("panel").innerHTML="";return}
+document.getElementById("tabs").innerHTML=A.map(function(a,i){return '<button class="tab'+(i===k?' on':'')+'" data-k="'+i+'">'+esc(a.t)+'</button>'}).join("");
+var a=A[k];document.getElementById("panel").innerHTML='<h3>'+esc(a.t)+'</h3><p>'+esc(a.b)+'</p><ul>'+(a.l||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+function go(){var n=(sc+1)%sl.length,nx=sl[n];nx.style.transition="none";nx.className="sl";void nx.offsetWidth;nx.style.transition="";sl[sc].className="sl prev";nx.className="sl on";sc=n}
+function render(){var S=C.site||{};WA_NUMBER=S.wa||"";PRODUCTS=C.products||[];ARTICLES=C.articles||[];
+document.querySelectorAll("[data-k]").forEach(function(el){var v=g(C,el.dataset.k);if(v!=null)el.textContent=v});
+if(S.logo)document.querySelectorAll("img[data-logo]").forEach(function(i){i.src=S.logo});
+cats=["Semua"].concat(PRODUCTS.map(function(p){return p.c}).filter(function(v,i,a){return v&&a.indexOf(v)===i}));
+chips();shelf();tab(0);
+document.getElementById("quotes").innerHTML=(C.quotes||[]).map(function(q){return '<div class="q">“'+esc(q.q)+'”<b>'+esc(q.by)+'</b></div>'}).join("");
+document.getElementById("news").innerHTML=(C.news||[]).map(function(n){return '<div class="tile"><small>'+esc(n.tag)+'</small><h3 style="margin:6px 0">'+esc(n.t)+'</h3><p style="margin:0;color:var(--mute);font-size:14px">'+esc(n.d)+'</p></div>'}).join("");
+document.getElementById("agb").innerHTML=((C.agent||{}).benefits||[]).map(function(b){return '<li>'+esc(b)+'</li>'}).join("");
+var bg=document.getElementById("bg");bg.innerHTML=(S.bg||[]).map(function(u,i){return '<div class="sl'+(i?'':' on')+'" style="background-image:url(\''+esc(u)+'\')"></div>'}).join("");
+sl=bg.querySelectorAll(".sl");sc=0;
+if(sl.length>1&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))setInterval(go,(S.sec||7)*1000)}
+fetch("content.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){C=j}).catch(function(){}).then(render);
+</script>
+</body>
+</html>
