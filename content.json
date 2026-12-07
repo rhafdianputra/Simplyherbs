@@ -25,15 +25,19 @@
    "n": "Madu Nektar Kaliandra",
    "c": "Kaliandra",
    "tag": "Terlaris",
-   "d": "Rasa pekat, aroma khas bunga kaliandra.",
-   "img": "",
+   "d": "Tekstur : Tidak terlalu pekat, aroma khas bunga kaliandra, dominan manis dan sedikit asam.",
+   "img": "img/1796642931746.jpg",
    "s": [
     {
      "l": "250 ml",
-     "p": 65000
+     "p": 55000
     },
     {
      "l": "500 ml",
+     "p": 75000
+    },
+    {
+     "l": "1000 ml",
      "p": 120000
     }
    ]
@@ -41,9 +45,9 @@
   {
    "n": "Madu Nektar MultiFlora",
    "c": "MultiFlora",
-   "tag": "Baru",
-   "d": "Perpaduan nektar aneka bunga, rasa lembut.",
-   "img": "",
+   "tag": "favorit",
+   "d": "Perpaduan nektar aneka bunga, rasa lembut, dominan manis",
+   "img": "img/1796642975609.jpg",
    "s": [
     {
      "l": "250 ml",
@@ -68,6 +72,10 @@
     },
     {
      "l": "2 × 500 ml",
+     "p": 145000
+    },
+    {
+     "l": "2 x 1000 ml",
      "p": 210000
     }
    ]
