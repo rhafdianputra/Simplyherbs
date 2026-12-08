@@ -26,7 +26,7 @@
    "c": "Kaliandra",
    "tag": "Terlaris",
    "d": "Tekstur : Tidak terlalu pekat, aroma khas bunga kaliandra, dominan manis dan sedikit asam.",
-   "img": "img/1796642931746.jpg",
+   "img": "img/1796699921546.png",
    "s": [
     {
      "l": "250 ml",
@@ -38,16 +38,16 @@
     },
     {
      "l": "1000 ml",
-     "p": 120000
+     "p": 140000
     }
    ]
   },
   {
    "n": "Madu Nektar MultiFlora",
    "c": "MultiFlora",
-   "tag": "favor",
+   "tag": "paling favorit",
    "d": "Perpaduan nektar aneka bunga, rasa lembut, dominan manis",
-   "img": "img/1796642975609.jpg",
+   "img": "img/1796699908805.png",
    "s": [
     {
      "l": "250 ml",
@@ -55,7 +55,11 @@
     },
     {
      "l": "500 ml",
-     "p": 100000
+     "p": 70000
+    },
+    {
+     "l": "1000 ml",
+     "p": 1300000
     }
    ]
   },
@@ -72,7 +76,7 @@
     },
     {
      "l": "2 × 500 ml",
-     "p": 145000
+     "p": 125000
     },
     {
      "l": "2 x 1000 ml",
