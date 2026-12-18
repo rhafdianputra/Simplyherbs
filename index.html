@@ -151,6 +151,35 @@ nav a.on{color:var(--leaf);font-weight:700}
 #lb img{max-width:min(92vw,1100px);max-height:86vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #lb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:99px;border:0;background:#fff;color:#222;font-size:18px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.thumb img,.jar img,.explore a{transition:none}}
+/* ===== Kaca transparan (frosted glass) ===== */
+header{background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+section{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.10)}
+.tile,.prod,.panel,.q,.tab,.chip,.explore a,.mnav a{background:color-mix(in srgb,var(--card) 74%,transparent);border-color:color-mix(in srgb,var(--line) 65%,transparent)}
+.hero .tile{-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.hero .tile:not(.t-main){background:color-mix(in srgb,var(--card) 78%,transparent)}
+.hero .t-amber{background:color-mix(in srgb,var(--amber2) 80%,transparent)}
+.hero .t-leaf{background:color-mix(in srgb,var(--leaf2) 80%,transparent)}
+.t-main{background:linear-gradient(150deg,rgba(111,127,0,.86),rgba(70,82,10,.9))}
+.tab.on{background:color-mix(in srgb,var(--amber2) 85%,transparent)}
+.chip.on,.mnav a.on{background:var(--leaf)}
+.agent{background:color-mix(in srgb,var(--leaf2) 76%,transparent)}
+.scn{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+footer{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@supports not (background:color-mix(in srgb,red 50%,transparent)){section{background:rgba(250,246,236,.6)}.tile,.prod,.panel,.q,.tab,.chip,.explore a{background:rgba(255,255,255,.75)}}
+/* ===== Media testimoni (foto / video) ===== */
+.qm{display:grid;gap:8px;margin-bottom:14px}
+.qm.two{grid-template-columns:1fr 1fr}
+.qm .thumb{margin:0}
+.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.vid::after{content:"▶ Putar video"}
+.thumb.vid::before{content:"▶";position:absolute;inset:0;margin:auto;width:42px;height:42px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;font-size:16px;z-index:1;pointer-events:none}
+#lb video{max-width:min(92vw,1100px);max-height:86vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#000;cursor:auto}
+#lb video[hidden],#lb img[hidden]{display:none}
+.panel .qm{float:right;width:min(250px,45%);margin:0 0 14px 18px}
+.panel .qm.two{grid-template-columns:1fr}
+.panel .qm .thumb{float:none;width:100%;margin:0}
+@media(max-width:560px){.panel .qm{float:none;width:100%;margin:0 0 14px}.panel .qm.two{grid-template-columns:1fr 1fr}}
+video.ti{background:#000;pointer-events:none}
 </style>
 </head>
 <body>
@@ -233,7 +262,7 @@ nav a.on{color:var(--leaf);font-weight:700}
 </section>
 </div>
 </main>
-<div id="lb" hidden><img alt=""><button type="button" aria-label="Tutup foto">✕</button></div>
+<div id="lb" hidden><img alt=""><video controls playsinline hidden></video><button type="button" aria-label="Tutup">✕</button></div>
 
 <footer><div class="wrap"><img class="fl" data-logo alt="Simply Herbs"><br><span data-k="site.footer">© Simply Herbs · 100% Natural Products · Bogor, Indonesia</span><br><a href="#admin" style="font-size:12px;opacity:.7">Admin</a></div></footer>
 <button class="btn alt fab" onclick="wa('Halo Simply Herbs, saya ingin bertanya tentang produk.')">💬 WhatsApp</button>
@@ -246,35 +275,45 @@ function g(o,p){return p.split(".").reduce(function(a,k){return a==null?a:a[k]},
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function wa(t){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t),"_blank")}
 function th(u,alt){return u?'<div class="thumb" role="button" tabindex="0" aria-label="Perbesar foto"><img src="'+esc(u)+'" alt="'+esc(alt)+'" loading="lazy"></div>':""}
+function qmedia(q,alt){var m=Array.isArray(q.m)?q.m.filter(function(x){return x&&x.u}):[];if(!m.length&&q.img)m=[{t:"img",u:q.img}];m=m.slice(0,2);if(!m.length)return "";
+return '<div class="qm'+(m.length>1?' two':'')+'">'+m.map(function(x){return x.t==="vid"?'<div class="thumb vid" role="button" tabindex="0" aria-label="Putar video"><video src="'+esc(x.u)+'" muted playsinline loop preload="metadata"></video></div>':th(x.u,alt)}).join("")+'</div>'}
+function tico(a){var m=Array.isArray(a.m)?a.m.filter(function(x){return x&&x.u}):[],f=m[0]||(a.img?{t:"img",u:a.img}:null);if(!f)return "";
+return f.t==="vid"?'<video class="ti" src="'+esc(f.u)+'#t=0.1" muted playsinline preload="metadata"></video>':'<img class="ti" src="'+esc(f.u)+'" alt="">'}
+function lbClose(){var lb=document.getElementById("lb"),v=lb.querySelector("video");v.pause();v.removeAttribute("src");v.load();lb.hidden=true}
+function md(t){return esc(String(t==null?"":t).trim()).replace(/\*\*([^*\n][^\n]*?)\*\*/g,"<strong>$1</strong>")}
 function rp(x){return "Rp"+Number(x||0).toLocaleString("id-ID")}
 function chips(){document.getElementById("chips").innerHTML=cats.map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
 function shelf(){var list=PRODUCTS.filter(function(p){return cur==="Semua"||p.c===cur});
 document.getElementById("shelf").innerHTML=list.map(function(p){var i=PRODUCTS.indexOf(p),s=p.s||[];
-return '<div class="prod"><div class="jar">'+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.n)+'">':'🍯')+'</div><h3>'+esc(p.n)+'</h3><p>'+esc(p.d)+'</p><select data-i="'+i+'">'+s.map(function(z,j){return '<option value="'+j+'">'+esc(z.l)+'</option>'}).join("")+'</select><div class="price" id="pr'+i+'">'+(s[0]?rp(s[0].p):"")+'</div><button class="btn" data-o="'+i+'">Pesan via WhatsApp</button></div>'}).join("")}
+return '<div class="prod"><div class="jar">'+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.n)+'">':'🍯')+'</div><h3>'+esc(p.n)+'</h3><p>'+md(p.d)+'</p><select data-i="'+i+'">'+s.map(function(z,j){return '<option value="'+j+'">'+esc(z.l)+'</option>'}).join("")+'</select><div class="price" id="pr'+i+'">'+(s[0]?rp(s[0].p):"")+'</div><button class="btn" data-o="'+i+'">Pesan via WhatsApp</button></div>'}).join("")}
 document.addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){cur=c.dataset.c;chips();shelf()}
 var o=e.target.closest("[data-o]");if(o){var i=+o.dataset.o,sel=document.querySelector('select[data-i="'+i+'"]'),s=(PRODUCTS[i].s||[])[sel?sel.value:0];wa("Halo, saya mau pesan "+PRODUCTS[i].n+(s?" ukuran "+s.l+" ("+rp(s.p)+")":"")+".")}
 var t=e.target.closest(".tab");if(t)tab(+t.dataset.k);
 var m=e.target.closest(".more");if(m){var d=m.previousElementSibling,op=d.classList.toggle("clamp");m.textContent=op?"Selengkapnya":"Tutup"}
-var lb=document.getElementById("lb");if(e.target.closest("#lb")){lb.hidden=true;return}
-var h=e.target.closest(".thumb");if(h){lb.querySelector("img").src=h.querySelector("img").src;lb.hidden=false}});
-document.addEventListener("keydown",function(e){var lb=document.getElementById("lb");if(e.key==="Escape"&&!lb.hidden)lb.hidden=true;var h=e.target.closest&&e.target.closest(".thumb");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.click()}});
+var lb=document.getElementById("lb");if(e.target.closest("#lb")){if(e.target.tagName!=="VIDEO")lbClose();return}
+var h=e.target.closest(".thumb");if(h){var li=lb.querySelector("img"),lv=lb.querySelector("video"),hv=h.querySelector("video");
+if(hv){li.hidden=true;lv.hidden=false;lv.src=hv.getAttribute("src");lb.hidden=false;var pp=lv.play();if(pp&&pp.catch)pp.catch(function(){})}
+else{lv.hidden=true;li.hidden=false;li.src=h.querySelector("img").src;lb.hidden=false}}});
+document.addEventListener("keydown",function(e){var lb=document.getElementById("lb");if(e.key==="Escape"&&!lb.hidden)lbClose();var h=e.target.closest&&e.target.closest(".thumb");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.click()}});
 document.addEventListener("change",function(e){var s=e.target.closest("select[data-i]");if(s){var i=+s.dataset.i;document.getElementById("pr"+i).textContent=rp(PRODUCTS[i].s[s.value].p)}});
 function tab(k){var A=ARTICLES;if(!A.length){document.getElementById("tabs").innerHTML="";document.getElementById("panel").innerHTML="";return}
-document.getElementById("tabs").innerHTML=A.map(function(a,i){return '<button class="tab'+(i===k?' on':'')+'" data-k="'+i+'">'+(a.img?'<img class="ti" src="'+esc(a.img)+'" alt="">':'')+'<span>'+esc(a.t)+'</span></button>'}).join("");
-var a=A[k];document.getElementById("panel").innerHTML=th(a.img,a.t)+'<h3>'+esc(a.t)+'</h3><p>'+esc(a.b)+'</p><ul>'+(a.l||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+document.getElementById("tabs").innerHTML=A.map(function(a,i){return '<button class="tab'+(i===k?' on':'')+'" data-k="'+i+'">'+tico(a)+'<span>'+esc(a.t)+'</span></button>'}).join("");
+var a=A[k];document.getElementById("panel").innerHTML=qmedia(a,a.t)+'<h3>'+esc(a.t)+'</h3><p>'+md(a.b)+'</p><ul>'+(a.l||[]).map(function(x){return '<li>'+md(x)+'</li>'}).join("")+'</ul>'}
 function go(){var n=(sc+1)%sl.length,nx=sl[n];nx.style.transition="none";nx.className="sl";void nx.offsetWidth;nx.style.transition="";sl[sc].className="sl prev";nx.className="sl on";sc=n}
 function render(){var S=C.site||{};WA_NUMBER=S.wa||"";PRODUCTS=C.products||[];ARTICLES=C.articles||[];
 document.querySelectorAll("[data-k]").forEach(function(el){var v=g(C,el.dataset.k);if(v!=null)el.textContent=v});
 if(S.logo)document.querySelectorAll("img[data-logo]").forEach(function(i){i.src=S.logo});
 cats=["Semua"].concat(PRODUCTS.map(function(p){return p.c}).filter(function(v,i,a){return v&&a.indexOf(v)===i}));
 chips();shelf();tab(0);
-document.getElementById("quotes").innerHTML=(C.quotes||[]).map(function(q){return '<div class="q">'+th(q.img,q.by)+'“'+esc(q.q)+'”<b>'+esc(q.by)+'</b></div>'}).join("");
-document.getElementById("news").innerHTML=(C.news||[]).map(function(n){var lg=String(n.d||"").length>240;return '<div class="tile">'+th(n.img,n.t)+'<small>'+esc(n.tag)+'</small><h3 style="margin:6px 0">'+esc(n.t)+'</h3><p class="nd'+(lg?' clamp':'')+'" style="margin:0;color:var(--mute);font-size:14px">'+esc(n.d)+'</p>'+(lg?'<button class="more" type="button">Selengkapnya</button>':'')+'</div>'}).join("");
-document.getElementById("agb").innerHTML=((C.agent||{}).benefits||[]).map(function(b){return '<li>'+esc(b)+'</li>'}).join("");
+document.getElementById("quotes").innerHTML=(C.quotes||[]).map(function(q){return '<div class="q">'+qmedia(q,q.by)+'“'+md(q.q)+'”<b>'+esc(q.by)+'</b></div>'}).join("");
+document.getElementById("news").innerHTML=(C.news||[]).map(function(n){var lg=String(n.d||"").length>240;return '<div class="tile">'+th(n.img,n.t)+'<small>'+esc(n.tag)+'</small><h3 style="margin:6px 0">'+esc(n.t)+'</h3><p class="nd'+(lg?' clamp':'')+'" style="margin:0;color:var(--mute);font-size:14px">'+md(n.d)+'</p>'+(lg?'<button class="more" type="button">Selengkapnya</button>':'')+'</div>'}).join("");
+document.getElementById("agb").innerHTML=((C.agent||{}).benefits||[]).map(function(b){return '<li>'+md(b)+'</li>'}).join("");
 var bg=document.getElementById("bg");bg.innerHTML=(S.bg||[]).map(function(u,i){return '<div class="sl'+(i?'':' on')+'" style="background-image:url(\''+esc(u)+'\')"></div>'}).join("");
 sl=bg.querySelectorAll(".sl");sc=0;
 if(sl.length>1&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))setInterval(go,(S.sec||7)*1000)}
 render();
+document.addEventListener("mouseover",function(e){var h=e.target.closest&&e.target.closest(".thumb.vid");if(h){var v=h.querySelector("video"),p=v.play();if(p&&p.catch)p.catch(function(){})}});
+document.addEventListener("mouseout",function(e){var h=e.target.closest&&e.target.closest(".thumb.vid");if(h&&!h.contains(e.relatedTarget)){var v=h.querySelector("video");v.pause();v.currentTime=0}});
 // ===== Dashboard admin (tampil di #admin) =====
 var adm=null;
 function openAdmin(){if(adm)return;adm=document.createElement("iframe");adm.id="adm";adm.title="Admin";adm.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:#f6f7ec";adm.srcdoc=document.getElementById("admsrc").textContent.replace(/<\\\/script>/g,"</scr"+"ipt>");document.body.appendChild(adm)}
@@ -374,8 +413,8 @@ var S={repo:"",br:"main",tk:""},C,dirty=false,PREV={},MK_A="/*DEF_"+"START*/",MK
 var SCH={
  hero:{label:"Beranda",f:[["kicker","Label kecil"],["title","Judul besar"],["text","Deskripsi","area"],["cta1","Tombol 1"],["cta2","Tombol 2"],["feat_title","Kartu unggulan: judul"],["feat_text","Kartu unggulan: teks","area"],["promo_title","Kartu promo: judul"],["promo_text","Kartu promo: teks","area"]]},
  products:{label:"Produk",one:"produk",list:[["n","Nama produk"],["c","Kategori (untuk filter)"],["tag","Label (mis. Terlaris)"],["d","Deskripsi","area"],["img","Foto produk (maks. 5 MB)","img"],["s","Ukuran & harga","list",[["l","Ukuran"],["p","Harga (angka)","num"]]]]},
- articles:{label:"Edukasi",one:"artikel",list:[["t","Judul"],["img","Foto artikel (maks. 5 MB)","img"],["b","Isi singkat","area"],["l","Poin-poin","strs"]]},
- quotes:{label:"Testimoni",one:"testimoni",list:[["q","Kutipan","area"],["by","Nama / kota"],["img","Foto testimoni (maks. 5 MB)","img"]]},
+ articles:{label:"Edukasi",one:"artikel",list:[["t","Judul"],["m","Foto atau video artikel (maks. 2 file · foto JPEG maks. 5 MB · video MP4 maks. 5 detik & 10 MB)","media"],["b","Isi singkat","area"],["l","Poin-poin","strs"]]},
+ quotes:{label:"Testimoni",one:"testimoni",list:[["q","Kutipan","area"],["by","Nama / kota"],["m","Foto atau video testimoni (maks. 2 file · foto JPEG maks. 5 MB · video maks. 5 detik & 10 MB)","media"]]},
  news:{label:"Kabar",one:"kabar",list:[["tag","Label"],["t","Judul"],["img","Foto kabar (maks. 5 MB)","img"],["d","Isi","area"]]},
  agent:{label:"Agen",f:[["title","Judul"],["benefits","Keuntungan agen","strs"],["btn","Teks tombol"]]},
  site:{label:"Pengaturan",f:[["wa","Nomor WhatsApp (format 62…, tanpa + atau spasi)"],["footer","Teks footer"],["logo","Logo","img"],["bg","Foto latar (slide)","imgs"],["sec","Detik per slide","num"]]}
@@ -434,14 +473,16 @@ function show(k){
  if(k=="conn"){conn();return}
  var m=$("main"),s=SCH[k];m.innerHTML="";m.appendChild(el("h2","",s.label));
  C[k]=C[k]||(s.list?[]:{});
+  if(k=="quotes"||k=="articles")C[k].forEach(function(q){if(!Array.isArray(q.m))q.m=q.img?[{t:"img",u:q.img}]:[];delete q.img});
  if(s.f)s.f.forEach(function(d){m.appendChild(fld(C[k],d))});
  else arr(m,C[k],function(c,a,i){s.list.forEach(function(d){c.appendChild(fld(a[i],d))})},function(){return blank(s.list)},"Tambah "+s.one)}
-function blank(defs){var o={};defs.forEach(function(d){var t=d[2];o[d[0]]=(t=="list"||t=="strs"||t=="imgs")?[]:(t=="num"?0:"")});return o}
+function blank(defs){var o={};defs.forEach(function(d){var t=d[2];o[d[0]]=(t=="list"||t=="strs"||t=="imgs"||t=="media")?[]:(t=="num"?0:"")});return o}
 
 function fld(o,d){
  var k=d[0],t=d[2]||"text",w=el("div","f");w.appendChild(el("label","",d[1]));
  if(t=="img")imgf(w,o,k,k=="logo"?400:900);
  else if(t=="strs")arr(w,o[k]=o[k]||[],function(c,a,i){var x=el("input");x.value=a[i];x.oninput=function(){a[i]=x.value;mark()};c.appendChild(x)},function(){return ""},"Tambah");
+ else if(t=="media")mediaf(w,o[k]=Array.isArray(o[k])?o[k]:[]);
  else if(t=="imgs")arr(w,o[k]=o[k]||[],function(c,a,i){imgf(c,a,i,1600)},function(){return ""},"Tambah foto");
  else if(t=="list")arr(w,o[k]=o[k]||[],function(c,a,i){d[3].forEach(function(x){c.appendChild(fld(a[i],x))})},function(){return blank(d[3])},"Tambah");
  else{var i=t=="area"?el("textarea"):el("input");if(t=="num")i.type="number";i.value=o[k]==null?"":o[k];i.oninput=function(){o[k]=t=="num"?+i.value:i.value;mark()};w.appendChild(i)}
@@ -472,12 +513,52 @@ function imgf(w,o,k,mx){
  cl.onclick=function(){o[k]="";pv();mark()};
  fi.onchange=function(){var f=fi.files[0];if(!f)return;up(f,mx||900,function(d){o[k]=d;pv();mark()});fi.value=""};
  pv();box.appendChild(im);box.appendChild(i);box.appendChild(b);box.appendChild(cl);w.appendChild(box)}
-function up(f,mx,cb){
+var VMAX_S=5,VMAX_MB=10;
+function mediaf(w,a){
+ var box=el("div","arr");w.appendChild(box);
+ function draw(){
+  box.innerHTML="";
+  a.forEach(function(x,i){
+   var r=el("div","imgrow"),pv;
+   if(x.t=="vid"){pv=el("video");pv.src=x.u;pv.muted=true;pv.playsInline=true;pv.preload="metadata";pv.controls=true;pv.style.cssText="width:120px;height:80px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000"}
+   else{pv=el("img");pv.src=x.u}
+   var lab=el("span","",(x.t=="vid"?"Video":"Foto")+" "+(i+1)+(x.d?" · "+x.d.toFixed(1)+" dtk":"")+" · ±"+Math.round(x.u.length*.75/1024)+" KB");lab.style.cssText="flex:1;font-size:14px;color:var(--mute)";
+   var cl=el("button","ic","✕");cl.type="button";cl.title="Hapus";cl.onclick=function(){a.splice(i,1);mark();draw()};
+   r.appendChild(pv);r.appendChild(lab);r.appendChild(cl);r.style.marginBottom="8px";box.appendChild(r)});
+  if(a.length<2){
+   var b=el("label","btn2","+ Unggah foto / video ("+a.length+"/2)"),fi=el("input");
+   fi.type="file";fi.accept="image/jpeg,image/png,image/webp,video/*";fi.multiple=true;fi.style.display="none";b.appendChild(fi);
+   fi.onchange=function(){var fs=[].slice.call(fi.files||[]);fi.value="";
+    if(a.length+fs.length>2){var m="Maksimal 2 file per testimoni. Sekarang sudah "+a.length+".";status(m,"err");alert(m);fs=fs.slice(0,2-a.length)}
+    (function nx(){var f=fs.shift();if(!f)return;
+     var done=function(it){if(it&&a.length<2){a.push(it);mark();draw()}nx()};
+     if(/^video\//.test(f.type))upv(f,done);
+     else if(/^image\//.test(f.type))up(f,900,function(d){done({t:"img",u:d})},true);
+     else{var m="Format tidak didukung. Gunakan foto JPEG atau video.";status(m,"err");alert(m);nx()}})()};
+   box.appendChild(b)}
+  var h=el("div","","Foto otomatis disimpan sebagai JPEG. Video lebih dari "+VMAX_S+" detik akan ditolak.");h.style.cssText="font-size:12px;color:var(--mute);margin-top:6px";box.appendChild(h)}
+ draw()}
+function upv(f,cb){
+ function no(m){status(m,"err");alert(m);cb(null)}
+ if(f.size>VMAX_MB*1024*1024)return no("Video terlalu besar ("+(f.size/1048576).toFixed(1)+" MB). Maksimal "+VMAX_MB+" MB.");
+ status("Memeriksa durasi video…");
+ var v=document.createElement("video"),u=URL.createObjectURL(f),fin=false;v.preload="metadata";v.muted=true;
+ function check(d){if(fin)return;fin=true;URL.revokeObjectURL(u);
+  if(!(d>0))return no("Durasi video tidak terbaca. Coba format MP4.");
+  if(d>VMAX_S+0.15)return no("Video terlalu panjang ("+d.toFixed(1)+" detik). Maksimal "+VMAX_S+" detik.");
+  var r=new FileReader();r.onload=function(){status("Video siap ("+d.toFixed(1)+" detik, "+Math.round(f.size/1024)+" KB). Klik Simpan ke Website untuk menerapkan.","warn");cb({t:"vid",u:r.result,d:Math.round(d*10)/10})};
+  r.onerror=function(){no("Video tidak bisa dibaca.")};r.readAsDataURL(f)}
+ v.onloadedmetadata=function(){
+  if(isFinite(v.duration))return check(v.duration);
+  v.ontimeupdate=function(){v.ontimeupdate=null;check(v.duration)};v.currentTime=1e7};
+ v.onerror=function(){if(!fin){fin=true;URL.revokeObjectURL(u);no("Video tidak bisa dibaca browser ini. Gunakan MP4 (H.264) atau WebM.")}};
+ v.src=u}
+function up(f,mx,cb,jpg){
  if(f.size>5*1024*1024){var mb=(f.size/1048576).toFixed(1),ms="Foto terlalu besar ("+mb+" MB). Maksimal 5 MB per foto.";status(ms,"err");alert(ms);return}
  status("Memproses foto…");
  var im=new Image(),u=URL.createObjectURL(f);
  im.onload=function(){
-  var png=f.type=="image/png",s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  var png=f.type=="image/png"&&!jpg,s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");
   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
   var x=c.getContext("2d");if(!png){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}
   x.drawImage(im,0,0,c.width,c.height);
