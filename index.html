@@ -413,8 +413,8 @@ var S={repo:"",br:"main",tk:""},C,dirty=false,PREV={},MK_A="/*DEF_"+"START*/",MK
 var SCH={
  hero:{label:"Beranda",f:[["kicker","Label kecil"],["title","Judul besar"],["text","Deskripsi","area"],["cta1","Tombol 1"],["cta2","Tombol 2"],["feat_title","Kartu unggulan: judul"],["feat_text","Kartu unggulan: teks","area"],["promo_title","Kartu promo: judul"],["promo_text","Kartu promo: teks","area"]]},
  products:{label:"Produk",one:"produk",list:[["n","Nama produk"],["c","Kategori (untuk filter)"],["tag","Label (mis. Terlaris)"],["d","Deskripsi","area"],["img","Foto produk (maks. 5 MB)","img"],["s","Ukuran & harga","list",[["l","Ukuran"],["p","Harga (angka)","num"]]]]},
- articles:{label:"Edukasi",one:"artikel",list:[["t","Judul"],["m","Foto atau video artikel (maks. 2 file · foto JPEG maks. 5 MB · video MP4 maks. 5 detik & 10 MB)","media"],["b","Isi singkat","area"],["l","Poin-poin","strs"]]},
- quotes:{label:"Testimoni",one:"testimoni",list:[["q","Kutipan","area"],["by","Nama / kota"],["m","Foto atau video testimoni (maks. 2 file · foto JPEG maks. 5 MB · video maks. 5 detik & 10 MB)","media"]]},
+ articles:{label:"Edukasi",one:"artikel",list:[["t","Judul"],["m","Foto atau video artikel (maks. 2 file · foto JPEG maks. 5 MB · video MP4 maks. 2 menit & 13 MB)","media"],["b","Isi singkat","area"],["l","Poin-poin","strs"]]},
+ quotes:{label:"Testimoni",one:"testimoni",list:[["q","Kutipan","area"],["by","Nama / kota"],["m","Foto atau video testimoni (maks. 2 file · foto JPEG maks. 5 MB · video maks. 2 menit & 13 MB)","media"]]},
  news:{label:"Kabar",one:"kabar",list:[["tag","Label"],["t","Judul"],["img","Foto kabar (maks. 5 MB)","img"],["d","Isi","area"]]},
  agent:{label:"Agen",f:[["title","Judul"],["benefits","Keuntungan agen","strs"],["btn","Teks tombol"]]},
  site:{label:"Pengaturan",f:[["wa","Nomor WhatsApp (format 62…, tanpa + atau spasi)"],["footer","Teks footer"],["logo","Logo","img"],["bg","Foto latar (slide)","imgs"],["sec","Detik per slide","num"]]}
@@ -513,7 +513,7 @@ function imgf(w,o,k,mx){
  cl.onclick=function(){o[k]="";pv();mark()};
  fi.onchange=function(){var f=fi.files[0];if(!f)return;up(f,mx||900,function(d){o[k]=d;pv();mark()});fi.value=""};
  pv();box.appendChild(im);box.appendChild(i);box.appendChild(b);box.appendChild(cl);w.appendChild(box)}
-var VMAX_S=5,VMAX_MB=10;
+var VMAX_S=120,VMAX_MB=13,VMAX_T="2 menit";
 function mediaf(w,a){
  var box=el("div","arr");w.appendChild(box);
  function draw(){
@@ -536,7 +536,7 @@ function mediaf(w,a){
      else if(/^image\//.test(f.type))up(f,900,function(d){done({t:"img",u:d})},true);
      else{var m="Format tidak didukung. Gunakan foto JPEG atau video.";status(m,"err");alert(m);nx()}})()};
    box.appendChild(b)}
-  var h=el("div","","Foto otomatis disimpan sebagai JPEG. Video lebih dari "+VMAX_S+" detik akan ditolak.");h.style.cssText="font-size:12px;color:var(--mute);margin-top:6px";box.appendChild(h)}
+  var h=el("div","","Foto otomatis disimpan sebagai JPEG. Video maksimal "+VMAX_T+" dan "+VMAX_MB+" MB; yang lebih panjang atau lebih besar akan ditolak.");h.style.cssText="font-size:12px;color:var(--mute);margin-top:6px";box.appendChild(h)}
  draw()}
 function upv(f,cb){
  function no(m){status(m,"err");alert(m);cb(null)}
@@ -545,7 +545,7 @@ function upv(f,cb){
  var v=document.createElement("video"),u=URL.createObjectURL(f),fin=false;v.preload="metadata";v.muted=true;
  function check(d){if(fin)return;fin=true;URL.revokeObjectURL(u);
   if(!(d>0))return no("Durasi video tidak terbaca. Coba format MP4.");
-  if(d>VMAX_S+0.15)return no("Video terlalu panjang ("+d.toFixed(1)+" detik). Maksimal "+VMAX_S+" detik.");
+  if(d>VMAX_S+0.5)return no("Video terlalu panjang ("+(d>=60?Math.floor(d/60)+" menit "+Math.round(d%60)+" detik":d.toFixed(1)+" detik")+"). Maksimal "+VMAX_T+".");
   var r=new FileReader();r.onload=function(){status("Video siap ("+d.toFixed(1)+" detik, "+Math.round(f.size/1024)+" KB). Klik Simpan ke Website untuk menerapkan.","warn");cb({t:"vid",u:r.result,d:Math.round(d*10)/10})};
   r.onerror=function(){no("Video tidak bisa dibaca.")};r.readAsDataURL(f)}
  v.onloadedmetadata=function(){
